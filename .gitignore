@@ -1,0 +1,12 @@
+*.gem
+.bundle/
+vendor/bundle/
+ext/**/Makefile
+ext/**/*.o
+ext/**/*.so
+ext/**/*.def
+ext/**/mkmf.log
+lib/lingofuse_ext.so
+ext/**/conftest.c
+ext/**/mkmftmp*.log
+ext/**/*.def
