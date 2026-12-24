@@ -1,8 +1,54 @@
 # LingoFuse-rubyAgent — Ruby Client for Z-AgentHub
 
+English | [简体中文](README_zh.md)
+
 **Official Ruby client for [Z-AgentHub](https://github.com/PassByYou888/Z-AgentHub).** It connects to the unified LingoFuse JSON protocol and contains no self-hosted LLM or agent service.
 
 All agent capabilities — models, multimodal input, structured output, sessions, task orchestration, MCP and authentication — belong to Z-AgentHub. This repository supplies the typed Ruby client, a mockable transport boundary and an interoperability probe.
+
+---
+
+<!-- z-agenthub-language-fit-start -->
+
+## Ruby: a reliable second pair of hands for small Rails teams
+
+A small team can keep a Rails product alive for years, but there is never enough time for migrations, failing specs and support tickets. An Agent is valuable here only if it can look at the real code, run the real tests and leave a reviewable diff.
+
+### What makes Rails maintenance exhausting
+
+- Dynamic typing and monkey patches make broad refactors risky; the codebase may work while hiding surprising call paths.
+- Performance and concurrency limits show up under background jobs, and test coverage is often thinner than the team remembers.
+- Gem drift and maintainer turnover mean the same upgrade or bug fix is explained again every few months.
+
+### A failing spec handled as a bounded loop
+
+```mermaid
+flowchart LR
+    Ticket["Failing spec or ticket"] --> Tool["Ruby tool provider"]
+    Tool --> Hub["Z-AgentHub plan"]
+    Hub --> Inspect["Read code and logs"]
+    Inspect --> Patch["Draft migration or fix"]
+    Patch --> Test["Run Ruby tests"]
+    Test --> Check{"Green?"}
+    Check -- "no" --> Hub
+    Check -- "yes" --> Review["Human reviews diff"]
+```
+
+### What the Ruby client and Hub can take off the team's plate
+
+- Wrap selected Rails models, jobs and test commands as LingoFuse tools so an Agent can inspect state and reproduce failures instead of guessing.
+- Let Z-AgentHub plan a migration or failing-test fix, run the Ruby tool loop and return a diff with the commands that produced it.
+- Keep a human review point before merge while the session retains the full evidence for the next maintainer.
+
+### Rails chore: manual cost vs. Agent loop
+
+| Rails chore | Manual cost | Agent loop with this client |
+| --- | --- | --- |
+| Data migration | Write, run, rollback by hand | Tool runs migration and specs |
+| Failing test | Trace logs across services | Session keeps failing evidence |
+| Support ticket | Search code and admin pages | Bounded lookup then draft fix |
+
+Z-AgentHub handles planning, sessions and model access; Ruby keeps the application, tests and database rules. This repository supplies the typed client, mockable transport and probe.
 
 ---
 

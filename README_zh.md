@@ -1,8 +1,54 @@
 # LingoFuse-rubyAgent — Z-AgentHub 官方 Ruby 客户端
 
+[English](README.md) | 简体中文
+
 **Z-AgentHub 官方 Ruby 客户端。** 通过统一的 LingoFuse JSON 协议接入，不包含自建 LLM 或本地智能体服务。
 
 模型调用、多模态输入、结构化输出、会话、任务编排、MCP 与鉴权全部由 Z-AgentHub 提供；本仓库只提供类型化 Ruby 客户端、可替换的 Transport 边界和互通探针。
+
+---
+
+<!-- z-agenthub-language-fit-start -->
+
+## Ruby：给小团队一个可靠的“第二双手”
+
+小团队能把一个 Rails 产品维护很多年，却永远缺时间处理迁移、失败测试和支持工单。Agent 在这里有价值的前提是：它能看真实代码、跑真实测试，并留下可评审的改动。
+
+### Rails 维护为什么这么累
+
+- 动态类型和 monkey patch 让大范围重构风险很高；代码表面能跑，调用路径可能藏得很深。
+- 后台任务一多就撞上性能与并发上限，测试覆盖往往没有团队记忆里那么厚。
+- gem 漂移和人员流动，意味着同一个升级或修 bug 每几个月要重新解释一遍。
+
+### 一个失败用例怎样走成受控闭环
+
+```mermaid
+flowchart LR
+    Ticket["失败用例或工单"] --> Tool["Ruby 工具提供者"]
+    Tool --> Hub["Z-AgentHub 规划"]
+    Hub --> Inspect["读取代码与日志"]
+    Inspect --> Patch["起草迁移或修复"]
+    Patch --> Test["运行 Ruby 测试"]
+    Test --> Check{"通过？"}
+    Check -- "否" --> Hub
+    Check -- "是" --> Review["人工评审改动"]
+```
+
+### Ruby 客户端与 Hub 能替团队接走什么
+
+- 把选定的 Rails 模型、任务和测试命令包成 LingoFuse 工具，让 Agent 查状态、复现失败，而不是猜。
+- 由 Z-AgentHub 规划迁移或修复失败测试，驱动 Ruby 工具循环，返回带执行命令的改动。
+- 合并前保留人工评审点，会话里保留完整证据，下一位维护者能直接接手。
+
+### Rails 杂务：人工成本与 Agent 闭环
+
+| Rails 杂务 | 人工成本 | 接入后的 Agent 闭环 |
+| --- | --- | --- |
+| 数据迁移 | 手写、手跑、手回滚 | 工具跑迁移与测试 |
+| 失败测试 | 跨服务翻日志 | 会话保留失败证据 |
+| 支持工单 | 翻代码和管理页 | 受限查询后起草修复 |
+
+规划、会话和模型访问归 Z-AgentHub；Ruby 守住应用、测试和数据库规则。本仓库提供类型化客户端、可替换传输和探针。
 
 ---
 
