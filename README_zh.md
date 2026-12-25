@@ -1,6 +1,8 @@
 # LingoFuse-rubyAgent — Z-AgentHub 官方 Ruby 客户端
 
-[English](README.md) | 简体中文
+> **Z 系开源项目导航**：本项目属于 Z 系开源生态。项目入口 [github.com/PassByYou888/Z-AgentHub](https://github.com/PassByYou888/Z-AgentHub) · 能力与下载总览 [zpascal.net](https://zpascal.net/) · 桌面工作台 [Z-Studio](https://zpascal.net/zstudio.html) · 开源主页 [GitHub @PassByYou888](https://github.com/PassByYou888) · 问题反馈 [Issues](https://github.com/PassByYou888/LingoFuse-rubyAgent/issues)
+
+> 中文版：[readme_zh.md](readme_zh.md) | English version: [readme.md](readme.md)
 
 **Z-AgentHub 官方 Ruby 客户端。** 通过统一的 LingoFuse JSON 协议接入，不包含自建 LLM 或本地智能体服务。
 
